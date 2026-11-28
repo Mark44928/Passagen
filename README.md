@@ -44,6 +44,14 @@ python3 -m passagen generate --entropy
 **Entropy**
 - `--entropy` — print the entropy in bits (also shown on the default run)
 
+## TUI
+
+```
+python3 -m passagen tui      # or: python3 -m passagen --tui
+```
+
+An interactive Textual generator — length + toggles (upper/lower/digits/symbols/ambiguous), Generate / Passphrase / Pronounceable buttons, live entropy, and copy-to-clipboard. `q` quits.
+
 ## Test
 
 ```

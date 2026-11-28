@@ -12,7 +12,9 @@ from .generator import entropy_bits, generate, passphrase, passphrase_entropy, p
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="passagen", description="A dependency-free password generator.")
     p.add_argument("--version", action="version", version=f"passagen {__version__}")
+    p.add_argument("--tui", action="store_true", help="launch the interactive TUI")
     sub = p.add_subparsers(dest="command")
+    sub.add_parser("tui", help="launch the interactive TUI")
 
     gen = sub.add_parser("generate", help="generate a password (extremely customizable)")
     gen.add_argument("--length", type=int, default=16)
@@ -40,6 +42,11 @@ def main(argv=None) -> int:
     gen.add_argument("--entropy", action="store_true", help="show entropy bits")
 
     args = p.parse_args(argv)
+
+    if args.tui or args.command == "tui":
+        from .tui import run
+        run()
+        return 0
 
     if args.command != "generate":
         pw = generate()
