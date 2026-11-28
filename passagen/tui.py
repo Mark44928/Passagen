@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from textual.app import App, ComposeResult
 from textual.containers import Vertical, VerticalScroll
-from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Static
+from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Select, Static
 
 from .generator import entropy_bits, generate, passphrase, pronounceable
 
@@ -50,7 +50,8 @@ class PassagenApp(App):
     def __init__(self, theme: str = "greenit") -> None:
         super().__init__()
         self._value = ""
-        self.CSS = BASE_CSS + theme_css(theme)
+        self._theme = theme if theme in THEMES else "greenit"
+        self.CSS = BASE_CSS + theme_css(self._theme)
 
     def compose(self) -> ComposeResult:
         yield Header(show_clock=False)
@@ -68,8 +69,7 @@ class PassagenApp(App):
                 Button("Pronounceable", id="pron"),
                 Static("", id="result"),
                 Button("Copy", id="copy"),
-                Input(placeholder="theme (greenit/dracula/nord/…)", id="theme"),
-                Button("Apply theme", id="apply"),
+                Select(options=[(n.capitalize(), n) for n in THEMES], value=self._theme, id="theme", allow_blank=False),
                 id="panel",
             ),
             id="scroller",
@@ -106,11 +106,12 @@ class PassagenApp(App):
         elif event.button.id == "copy":
             if self._value:
                 self.copy_to_clipboard(self._value.split("  (")[0])
-        elif event.button.id == "apply":
-            name = self.query_one("#theme", Input).value.strip().lower()
+
+    def on_select_changed(self, event: Select.Changed) -> None:
+        if event.select.id == "theme":
+            name = event.value
             self.CSS = BASE_CSS + theme_css(name)
             self.refresh_css()
-            self._show(f"theme: {name if name in THEMES else 'greenit (default)'}")
 
 
 def run(theme: str = "greenit") -> None:
