@@ -20,13 +20,12 @@ THEMES = {
 BASE_CSS = """
 VerticalScroll { height: 1fr; }
 #scroller { align-horizontal: center; }
-#panel { width: 72; max-width: 92%; padding: 1 2; }
+#panel { width: 100%; max-width: 90%; padding: 1 1; height: auto; }
 #title { text-style: bold; text-align: center; margin-bottom: 1; }
-#result { padding: 1 1; text-align: center; min-height: 3; margin: 1 0; }
-#toggles { height: auto; margin: 1 0; }
-Checkbox { margin: 0 2; }
-Input { margin: 1 0; }
-Button { min-width: 20; margin: 1 1; }
+#result { padding: 1 0; text-align: center; min-height: 3; margin: 1 0; width: 100%; }
+Checkbox { margin: 0 0; }
+Input { margin: 1 0; width: 100%; }
+Button { margin: 1 0; width: 100%; }
 #gen { text-style: bold; }
 """
 
@@ -69,7 +68,7 @@ class PassagenApp(App):
                 Button("Pronounceable", id="pron"),
                 Static("", id="result"),
                 Button("Copy", id="copy"),
-                Input(placeholder="theme: greenit/bluney/yellen/dracula/nord/mono", id="theme"),
+                Input(placeholder="theme (greenit/dracula/nord/…)", id="theme"),
                 Button("Apply theme", id="apply"),
                 id="panel",
             ),
