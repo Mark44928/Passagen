@@ -19,16 +19,13 @@ THEMES = {
 }
 
 BASE_CSS = """
-VerticalScroll { height: 1fr; }
-#scroller { align-horizontal: center; }
-#panel { width: 100%; max-width: 90%; padding: 1 1; height: auto; }
-#title { height: 1; text-style: bold; text-align: center; margin-bottom: 1; }
-#result { padding: 0 0; text-align: center; height: 3; margin: 1 0; width: 100%; }
-Checkbox { margin: 0 0; height: 1; }
-Input { margin: 1 0; width: 100%; height: 3; }
-Button { margin: 1 0; width: 100%; height: 3; }
-Select { height: auto; margin: 1 0; width: 100%; }
-#gen { text-style: bold; }
+#panel { width: 80; max-width: 90%; padding: 1 2; height: 1fr; }
+#title { height: 1; text-align: center; margin-bottom: 1; }
+#result { height: 3; text-align: center; margin: 1 0; }
+Input { height: 3; }
+Checkbox { height: 1; margin: 0 0; }
+Button { height: 3; margin: 1 0; }
+Select { height: 3; margin: 1 0; }
 """
 
 
@@ -58,23 +55,20 @@ class PassagenApp(App):
     def compose(self) -> ComposeResult:
         yield Header(show_clock=False)
         yield VerticalScroll(
-            Vertical(
-                Label("🔐 Passagen — password generator", id="title"),
-                Input(placeholder="length (default 16)", id="length"),
-                Checkbox("Uppercase", value=True, id="upper"),
-                Checkbox("Lowercase", value=True, id="lower"),
-                Checkbox("Digits", value=True, id="digits"),
-                Checkbox("Symbols", value=True, id="symbols"),
-                Checkbox("Exclude ambiguous (Il1O0o)", value=True, id="ambig"),
-                Button("Generate", id="gen", variant="primary"),
-                Button("Passphrase", id="phrase"),
-                Button("Pronounceable", id="pron"),
-                Static("", id="result"),
-                Button("Copy", id="copy"),
-                Select(options=[(n.capitalize(), n) for n in THEMES], value=self._theme, id="theme", allow_blank=False),
-                id="panel",
-            ),
-            id="scroller",
+            Label("🔐 Passagen — password generator", id="title"),
+            Input(placeholder="length (default 16)", id="length"),
+            Checkbox("Uppercase", value=True, id="upper"),
+            Checkbox("Lowercase", value=True, id="lower"),
+            Checkbox("Digits", value=True, id="digits"),
+            Checkbox("Symbols", value=True, id="symbols"),
+            Checkbox("Exclude ambiguous (Il1O0o)", value=True, id="ambig"),
+            Button("Generate", id="gen", variant="primary"),
+            Button("Passphrase", id="phrase"),
+            Button("Pronounceable", id="pron"),
+            Static("", id="result"),
+            Button("Copy", id="copy"),
+            Select(options=[(n.capitalize(), n) for n in THEMES], value=self._theme, id="theme", allow_blank=False),
+            id="panel",
         )
         yield Footer()
 
