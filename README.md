@@ -7,44 +7,42 @@
 
 <img src="docs/screenshot.png" width="760" alt="Passagen screenshot">
 
-A dependency-free **password generator** — strong random passwords and xkcd-style passphrases in one command. Python 3 standard library only.
+A dependency-free **password generator** — strong random passwords, xkcd-style passphrases, and pronounceable passwords, all extremely customizable. Python 3 standard library only. Termux + Linux.
 
 ```
 python3 -m passagen                 # generate a strong password (default)
 python3 -m passagen generate --length 24
-python3 -m passagen generate --no-symbols
-python3 -m passagen generate --passphrase --words 4
-```
-
-It also ships an **encrypted vault** (CLI + Textual TUI + exact HTML export) as a bonus — store and retrieve the passwords it generates.
-
-**Encryption:** PBKDF2-HMAC-SHA256 (200k iterations) key derivation, SHA256-counter keystream, HMAC-SHA256 integrity (encrypt-then-MAC). Wrong master password is rejected.
-
-## Vault (bonus)
-
-```
-python3 -m passagen init                 # create a vault (~/.config/passagen/vault.json)
-python3 -m passagen add GitHub --username mark
-python3 -m passagen list
-python3 -m passagen get GitHub
-python3 -m passagen tui                   # Textual TUI
-python3 -m passagen export-html out.html  # exact HTML mirror of the vault
+python3 -m passagen generate --passphrase --words 4 --capitalize
+python3 -m passagen generate --pronounceable
+python3 -m passagen generate --entropy
 ```
 
 ## Options
 
-- `generate [--length N] [--no-digits] [--no-symbols]` — random password
-- `generate --passphrase [--words N]` — xkcd-style passphrase
-- `add <title> [--username U] [--url URL] [--notes N] [--password P]` — blank password = generate
-- `--path <file>` — use a custom vault path
+**Character mode**
+- `--length N` (default 16)
+- `--no-upper` / `--no-lower` / `--no-digits` / `--no-symbols` — toggle character sets
+- `--min-digits N` / `--min-symbols N` — guarantee minimums
+- `--exclude-ambiguous` (default) / `--include-ambiguous` — drop `Il1O0o`
+- `--exclude-similar` — drop look-alikes `iIlL1oO0`
+- `--custom "chars"` — extra allowed characters
+- `--forbid "chars"` — forbid specific characters
+- `--max-consecutive N` — limit repeated characters
+- `--separator X --group N` — group the output (e.g. `--separator - --group 4`)
+- `--count N` — generate N at once
 
-## TUI
+**Passphrase mode**
+- `--passphrase --words N` (default 4)
+- `--capitalize` — Title-case each word
+- `--append-number` — add a digit to one word
+- `--append-symbol` — trailing symbol
+- `--separator X` — word separator (default `-`)
 
-`python3 -m passagen tui` — table of entries, live search, `g` generate (password/passphrase + copy), `a` add, `d` delete, `c` copy password, `e` export HTML, `q` quit.
+**Pronounceable mode**
+- `--pronounceable` — consonant-vowel syllables (easy to read aloud)
 
-## HTML export (exact)
-
-`export-html` produces a static page that mirrors the vault **exactly** — every title, username, password, URL, and note, in order.
+**Entropy**
+- `--entropy` — print the entropy in bits (also shown on the default run)
 
 ## Test
 

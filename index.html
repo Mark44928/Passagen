@@ -61,7 +61,7 @@
   <div class="card">
     <div class="lock">🔐</div>
     <h1>Passagen</h1>
-    <p class="tag">A dependency-free password generator — strong passwords and passphrases, plus an encrypted vault.</p>
+    <p class="tag">A dependency-free password generator — strong passwords, passphrases, and pronounceable passwords, all extremely customizable.</p>
     <div class="badges">
       <a href="https://github.com/Mark44928/Passagen"><img src="https://img.shields.io/badge/Source-GitHub-7BD88F?style=for-the-badge&logo=github&logoColor=0C1F17" alt="Source"></a>
       <a href="https://github.com/Mark44928/Passagen/releases"><img src="https://img.shields.io/badge/Release-v1.0.0-63C9A8?style=for-the-badge&logo=github" alt="Release"></a>
@@ -71,37 +71,35 @@
 
   <div class="card">
     <h2>Why</h2>
-    <p>Password managers are either heavy (Electron, 400 MB) or cloud-locked. Passagen is one Python package, stdlib-only crypto, and your vault is a single encrypted file you control. Termux + Linux.</p>
+    <p>Password generators are either heavy (Electron, 400 MB) or cloud-locked. Passagen is one Python package, stdlib-only, zero dependencies. Termux + Linux.</p>
     <div class="feat">
-      <div><b>CLI</b><br>init, add, list, get, delete, generate, export-html</div>
-      <div><b>Textual TUI</b><br>table, live search, add modal, copy, export</div>
-      <div><b>Exact HTML</b><br>static page that mirrors the vault precisely</div>
-      <div><b>Crypto</b><br>PBKDF2 200k + keystream + HMAC (encrypt-then-MAC)</div>
+      <div><b>Character mode</b><br>per-set toggles, minimums, ambiguous/similar exclusion, custom/forbid chars, grouping</div>
+      <div><b>Passphrase</b><br>words, separator, capitalize, append number/symbol</div>
+      <div><b>Pronounceable</b><br>consonant-vowel syllables, easy to read aloud</div>
+      <div><b>Entropy</b><br>bits + strength, shown live</div>
     </div>
   </div>
 
   <div class="card">
     <h2>Quick start</h2>
-<pre>python3 -m passagen init                  # create vault
-python3 -m passagen add GitHub --username mark
-python3 -m passagen list
-python3 -m passagen tui                    # Textual TUI
-python3 -m passagen export-html out.html   # exact HTML mirror</pre>
+<pre>python3 -m passagen                 # generate a strong password
+python3 -m passagen generate --length 24
+python3 -m passagen generate --passphrase --words 4 --capitalize
+python3 -m passagen generate --pronounceable
+python3 -m passagen generate --entropy</pre>
   </div>
 
   <div class="card">
     <h2>Generate</h2>
 <pre>python3 -m passagen generate --length 24
 python3 -m passagen generate --passphrase --words 4
-python3 -m passagen generate --no-symbols</pre>
+python3 -m passagen generate --no-symbols
+python3 -m passagen generate --min-digits 2 --min-symbols 1
+python3 -m passagen generate --separator - --group 4
+python3 -m passagen generate --count 3</pre>
   </div>
 
-  <div class="card">
-    <h2>HTML export (exact)</h2>
-    <p>The export mirrors every entry exactly — title, username, password, URL, notes — in order. No server, no JS, one static file.</p>
-  </div>
-
-  <footer>🔐 Passagen · MIT · Termux + Linux · zero dependencies (Textual for the TUI)</footer>
+  <footer>🔐 Passagen · MIT · Termux + Linux · zero dependencies</footer>
 </div>
 </body>
 </html>
