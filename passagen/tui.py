@@ -1,24 +1,54 @@
-"""Textual TUI for Passagen — an interactive password generator."""
+"""Textual TUI for Passagen — an interactive, themeable password generator."""
 
 from __future__ import annotations
 
 from textual.app import App, ComposeResult
-from textual.containers import Vertical
+from textual.containers import VerticalScroll
 from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Static
 
 from .generator import entropy_bits, generate, passphrase, pronounceable
+
+THEMES = {
+    "greenit": ("#0C1F17", "#C9E4CE", "#7BD88F"),
+    "bluney": ("#0E1B2E", "#D5E5F2", "#7DBBFF"),
+    "yellen": ("#171408", "#F3E8B8", "#F2D14E"),
+    "dracula": ("#282A36", "#F8F8F2", "#BD93F9"),
+    "nord": ("#2E3440", "#ECEFF4", "#88C0D0"),
+    "mono": ("#121212", "#E0E0E0", "#AAAAAA"),
+}
+
+BASE_CSS = """
+VerticalScroll { height: 1fr; }
+#gen-form { height: auto; padding: 1 2; }
+Button { width: 100%; margin: 1 0; }
+Checkbox { margin: 0 1; }
+#result { padding: 1 0; text-align: center; }
+"""
+
+
+def theme_css(name: str) -> str:
+    bg, fg, accent = THEMES.get(name, THEMES["greenit"])
+    return (
+        f"App {{ background: {bg}; color: {fg}; }}\n"
+        f"Label, #result {{ color: {accent}; }}\n"
+        f"Button {{ background: {accent}; color: {bg}; border: none; }}\n"
+        f"Button:hover {{ background: {fg}; color: {bg}; }}\n"
+        f"Checkbox {{ color: {fg}; }}\n"
+        f"Input {{ background: {bg}; color: {fg}; border: 1px solid {accent}; }}\n"
+    )
 
 
 class PassagenApp(App):
     BINDINGS = [("q", "quit", "Quit")]
 
-    def __init__(self) -> None:
+    def __init__(self, theme: str = "greenit") -> None:
         super().__init__()
         self._value = ""
+        self.CSS = BASE_CSS + theme_css(theme)
 
     def compose(self) -> ComposeResult:
         yield Header()
-        yield Vertical(
+        yield VerticalScroll(
             Label("Password generator"),
             Input(placeholder="length (default 16)", id="length"),
             Checkbox("Uppercase", value=True, id="upper"),
@@ -31,6 +61,8 @@ class PassagenApp(App):
             Button("Pronounceable", id="pron"),
             Static("", id="result"),
             Button("Copy", id="copy"),
+            Input(placeholder="theme: greenit/bluney/yellen/dracula/nord/mono", id="theme"),
+            Button("Apply theme", id="apply"),
             id="gen-form",
         )
         yield Footer()
@@ -65,7 +97,12 @@ class PassagenApp(App):
         elif event.button.id == "copy":
             if self._value:
                 self.copy_to_clipboard(self._value.split("  (")[0])
+        elif event.button.id == "apply":
+            name = self.query_one("#theme", Input).value.strip().lower()
+            self.CSS = BASE_CSS + theme_css(name)
+            self.refresh_css()
+            self._show(f"theme: {name if name in THEMES else 'greenit (default)'}")
 
 
-def run() -> None:
-    PassagenApp().run()
+def run(theme: str = "greenit") -> None:
+    PassagenApp(theme).run()

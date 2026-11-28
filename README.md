@@ -52,6 +52,8 @@ python3 -m passagen tui      # or: python3 -m passagen --tui
 
 An interactive Textual generator — length + toggles (upper/lower/digits/symbols/ambiguous), Generate / Passphrase / Pronounceable buttons, live entropy, and copy-to-clipboard. `q` quits.
 
+**Themes:** `greenit`, `bluney`, `yellen`, `dracula`, `nord`, `mono` — set with `--theme` (e.g. `python3 -m passagen --theme dracula tui`) or switch live in the TUI's theme box. The form scrolls on narrow/short screens.
+
 ## Test
 
 ```

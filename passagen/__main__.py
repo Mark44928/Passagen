@@ -13,6 +13,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="passagen", description="A dependency-free password generator.")
     p.add_argument("--version", action="version", version=f"passagen {__version__}")
     p.add_argument("--tui", action="store_true", help="launch the interactive TUI")
+    p.add_argument("--theme", default="greenit", help="TUI theme (greenit/bluney/yellen/dracula/nord/mono)")
     sub = p.add_subparsers(dest="command")
     sub.add_parser("tui", help="launch the interactive TUI")
 
@@ -45,7 +46,7 @@ def main(argv=None) -> int:
 
     if args.tui or args.command == "tui":
         from .tui import run
-        run()
+        run(args.theme)
         return 0
 
     if args.command != "generate":
