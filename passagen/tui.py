@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from textual.app import App, ComposeResult
 from textual.containers import Vertical, VerticalScroll
+from textual.css.stylesheet import Stylesheet
 from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Select, Static
 
 from .generator import entropy_bits, generate, passphrase, pronounceable
@@ -109,8 +110,9 @@ class PassagenApp(App):
 
     def on_select_changed(self, event: Select.Changed) -> None:
         if event.select.id == "theme":
-            name = event.value
-            self.CSS = BASE_CSS + theme_css(name)
+            sheet = Stylesheet()
+            sheet.add_source(BASE_CSS + theme_css(event.value))
+            self.stylesheet = sheet
             self.refresh_css()
 
 
