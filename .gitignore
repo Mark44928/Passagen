@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+
+# Vaults & exports — never commit secrets
+vault*.json
+passagen-export.html
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+*~
