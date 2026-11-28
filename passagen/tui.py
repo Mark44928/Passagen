@@ -56,7 +56,7 @@ class PassagenApp(App):
     def compose(self) -> ComposeResult:
         yield Header(show_clock=False)
         yield VerticalScroll(
-            Label("🔐 Passagen — password generator", id="title"),
+            Label(f"🔐 Passagen — password generator · {self._theme}", id="title"),
             Input(placeholder="length (default 16)", id="length"),
             Checkbox("Uppercase", value=True, id="upper"),
             Checkbox("Lowercase", value=True, id="lower"),
@@ -73,6 +73,7 @@ class PassagenApp(App):
         yield Footer()
 
     def on_mount(self) -> None:
+        self.refresh_css()
         self.call_after_refresh(self.query_one("#panel", VerticalScroll).focus)
 
     def action_cycle_theme(self) -> None:
@@ -82,7 +83,7 @@ class PassagenApp(App):
         sheet.add_source(BASE_CSS + theme_css(self._theme))
         self.stylesheet = sheet
         self.refresh_css()
-        self.query_one("#title", Label).update(f"🔐 Passagen — password generator [{self._theme}]")
+        self.query_one("#title", Label).update(f"🔐 Passagen — password generator · {self._theme}")
 
     def _length(self) -> int:
         raw = self.query_one("#length", Input).value.strip()
