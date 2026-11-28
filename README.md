@@ -1,5 +1,12 @@
 # Passagen
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-63C9A8.svg)](https://github.com/Mark44928/Passagen/releases)
+
+**→ Live page: https://mark44928.github.io/Passagen/**
+
+<img src="docs/screenshot.png" width="760" alt="Passagen screenshot">
+
 A dependency-free password manager with **CLI**, **Textual TUI**, and an **exact HTML export**. Python 3 standard library only (Textual for the TUI).
 
 **Encryption:** PBKDF2-HMAC-SHA256 (200k iterations) key derivation, SHA256-counter keystream, HMAC-SHA256 integrity (encrypt-then-MAC). Wrong master password is rejected.
@@ -39,3 +46,13 @@ make check
 ## License
 
 MIT.
+
+---
+
+<div align="center">
+<img width="100%" src="https://api.star-history.com/svg?repos=Mark44928/Passagen&amp;type=Date" alt="Star history" />
+</div>
+
+---
+
+**More projects:** [Mark44928's hub](https://mark44928.github.io/Mark44928/) — a family of dependency-free tools for Termux, Linux, and the terminal.
