@@ -1,15 +1,19 @@
 # Passagen
 
+**Dependency-free password generator — strong passwords, xkcd-style passphrases, and pronounceable passwords. Extremely customizable. Python stdlib only.**
+
+Works on Termux + Linux.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v1.0.0-63C9A8.svg)](https://github.com/Mark44928/Passagen/releases)
 
-**→ Live page: https://mark44928.github.io/Passagen/**
+**→ Live page:** https://mark44928.github.io/Passagen/
 
 <img src="docs/screenshot.png" width="760" alt="Passagen screenshot">
 
-A dependency-free **password generator** — strong random passwords, xkcd-style passphrases, and pronounceable passwords, all extremely customizable. Python 3 standard library only. Termux + Linux.
+## Quick start
 
-```
+```bash
 python3 -m passagen                 # generate a strong password (default)
 python3 -m passagen generate --length 24
 python3 -m passagen generate --passphrase --words 4 --capitalize
@@ -23,42 +27,45 @@ python3 -m passagen generate --entropy
 
 **Character mode**
 - `--length N` (default 16)
-- `--no-upper` / `--no-lower` / `--no-digits` / `--no-symbols` — toggle character sets
-- `--min-digits N` / `--min-symbols N` — guarantee minimums
-- `--exclude-ambiguous` (default) / `--include-ambiguous` — drop `Il1O0o`
-- `--exclude-similar` — drop look-alikes `iIlL1oO0`
-- `--custom "chars"` — extra allowed characters
-- `--forbid "chars"` — forbid specific characters
-- `--max-consecutive N` — limit repeated characters
-- `--separator X --group N` — group the output (e.g. `--separator - --group 4`)
-- `--count N` — generate N at once
+- `--no-upper` / `--no-lower` / `--no-digits` / `--no-symbols`
+- `--min-digits N` / `--min-symbols N`
+- `--exclude-ambiguous` (default) / `--include-ambiguous`
+- `--exclude-similar`
+- `--custom "chars"` / `--forbid "chars"`
+- `--max-consecutive N`
+- `--separator X --group N`
+- `--count N`
 
 **Passphrase mode**
 - `--passphrase --words N` (default 4)
-- `--capitalize` — Title-case each word
-- `--append-number` — add a digit to one word
-- `--append-symbol` — trailing symbol
-- `--separator X` — word separator (default `-`)
+- `--capitalize` / `--append-number` / `--append-symbol`
+- `--separator X`
 
 **Pronounceable mode**
-- `--pronounceable` — consonant-vowel syllables (easy to read aloud)
+- `--pronounceable`
 
 **Entropy**
-- `--entropy` — print the entropy in bits (also shown on the default run)
+- `--entropy`
 
 ## TUI
 
-```
-python3 -m passagen tui      # or: python3 -m passagen --tui
+```bash
+python3 -m passagen tui
 ```
 
-An interactive Textual generator — length + toggles (upper/lower/digits/symbols/ambiguous), Generate / Passphrase / Pronounceable buttons, live entropy, and copy-to-clipboard. `q` quits.
+Interactive Textual generator with live entropy and copy-to-clipboard. Themes: `greenit`, `bluney`, `yellen`, `dracula`, `nord`, `mono`.
 
-**Themes:** `greenit`, `bluney`, `yellen`, `dracula`, `nord`, `mono` — set with `--theme` (e.g. `python3 -m passagen --theme dracula tui`) or switch live in the TUI's theme box. The form scrolls on narrow/short screens.
+## Related Mark44928 projects
+
+- [Weatui](https://github.com/Mark44928/Weatui) — terminal weather TUI
+- [Solvamath](https://github.com/Mark44928/Solvamath) — math puzzle game
+- [SnakTUI](https://github.com/Mark44928/SnakTUI) — neon Snake
+- [Greenit](https://github.com/Mark44928/Greenit) · [Bluney](https://github.com/Mark44928/Bluney) · [Yellen](https://github.com/Mark44928/Yellen) — theme families
+- Full hub: [Mark44928](https://mark44928.github.io/Mark44928/)
 
 ## Test
 
-```
+```bash
 make check
 ```
 
@@ -69,9 +76,5 @@ MIT.
 ---
 
 <div align="center">
-<img width="100%" src="https://api.star-history.com/svg?repos=Mark44928/Passagen&amp;type=Date" alt="Star history" />
+<img width="100%" src="https://api.star-history.com/svg?repos=Mark44928/Passagen&type=Date" alt="Star history" />
 </div>
-
----
-
-**More projects:** [Mark44928's hub](https://mark44928.github.io/Mark44928/) — a family of dependency-free tools for Termux, Linux, and the terminal.
