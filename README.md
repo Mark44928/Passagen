@@ -40,7 +40,7 @@ python3 -m passagen export-html out.html  # exact HTML mirror of the vault
 
 ## TUI
 
-`python3 -m passagen tui` — table of entries, live search, `a` add, `d` delete, `c` copy password, `e` export HTML, `q` quit.
+`python3 -m passagen tui` — table of entries, live search, `g` generate (password/passphrase + copy), `a` add, `d` delete, `c` copy password, `e` export HTML, `q` quit.
 
 ## HTML export (exact)
 
