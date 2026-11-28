@@ -45,7 +45,7 @@ def theme_css(name: str) -> str:
 
 
 class PassagenApp(App):
-    BINDINGS = [("t", "cycle_theme", "Theme"), ("q", "quit", "Quit")]
+    BINDINGS = [("g", "quick_generate", "Generate"), ("t", "cycle_theme", "Theme"), ("q", "quit", "Quit")]
 
     def __init__(self, theme: str = "greenit") -> None:
         super().__init__()
@@ -84,6 +84,12 @@ class PassagenApp(App):
         self.stylesheet = sheet
         self.refresh_css()
         self.query_one("#title", Label).update(f"🔐 Passagen — password generator · {self._theme}")
+
+    def action_quick_generate(self) -> None:
+        o = self._opts()
+        pw = generate(self._length(), o["upper"], o["lower"], o["digits"], o["symbols"], o["exclude_ambiguous"])
+        bits = entropy_bits(self._length(), o["upper"], o["lower"], o["digits"], o["symbols"], o["exclude_ambiguous"])
+        self._show(f"{pw}  ({bits:.0f} bits)")
 
     def _length(self) -> int:
         raw = self.query_one("#length", Input).value.strip()
