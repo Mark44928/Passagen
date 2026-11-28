@@ -13,7 +13,7 @@ THEMES = {
     "bluney": ("#0E1B2E", "#D5E5F2", "#7DBBFF"),
     "yellen": ("#171408", "#F3E8B8", "#F2D14E"),
     "dracula": ("#282A36", "#F8F8F2", "#BD93F9"),
-    "nord": ("#2E3440", "#ECEFF4", "#88C0D0"),
+    "nord": ("#2E3440", "#D8DEE9", "#88C0D0"),
     "mono": ("#121212", "#E0E0E0", "#AAAAAA"),
 }
 
