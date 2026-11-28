@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from textual.app import App, ComposeResult
-from textual.containers import Horizontal, VerticalScroll
+from textual.containers import Horizontal, Vertical, VerticalScroll
 from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Static
 
 from .generator import entropy_bits, generate, passphrase, pronounceable
@@ -18,30 +18,15 @@ THEMES = {
 }
 
 BASE_CSS = """
-Screen { background: $surface; }
 VerticalScroll { height: 1fr; }
 #scroller { align-horizontal: center; }
-#panel {
-    width: 72;
-    max-width: 92%;
-    border: round $accent;
-    padding: 1 2;
-    background: $surface;
-}
-#title { text-style: bold; color: $accent; text-align: center; margin-bottom: 1; }
-#result {
-    border: round $accent;
-    padding: 1 1;
-    text-align: center;
-    color: $text;
-    min-height: 3;
-    margin: 1 0;
-}
+#panel { width: 72; max-width: 92%; padding: 1 2; }
+#title { text-style: bold; text-align: center; margin-bottom: 1; }
+#result { padding: 1 1; text-align: center; min-height: 3; margin: 1 0; }
 #toggles { height: auto; margin: 1 0; }
-Checkbox { margin: 0 2; color: $text; }
-Input { border: round $accent; margin: 1 0; background: $surface; color: $text; }
-Button { min-width: 20; margin: 1 1; background: $accent; color: $surface; border: none; }
-Button:hover { background: $text; color: $surface; }
+Checkbox { margin: 0 2; }
+Input { margin: 1 0; }
+Button { min-width: 20; margin: 1 1; }
 #gen { text-style: bold; }
 """
 
@@ -51,10 +36,10 @@ def theme_css(name: str) -> str:
     return (
         f"Screen {{ background: {bg}; }}\n"
         f"#panel {{ background: {bg}; border: round {accent}; }}\n"
-        f"#title, #result {{ color: {accent}; }}\n"
-        f"#result {{ color: {fg}; }}\n"
-        f"Checkbox, Input {{ color: {fg}; background: {bg}; }}\n"
-        f"Input {{ border: round {accent}; }}\n"
+        f"#title {{ color: {accent}; }}\n"
+        f"#result {{ color: {fg}; border: round {accent}; }}\n"
+        f"Checkbox {{ color: {fg}; }}\n"
+        f"Input {{ background: {bg}; color: {fg}; border: round {accent}; }}\n"
         f"Button {{ background: {accent}; color: {bg}; }}\n"
         f"Button:hover {{ background: {fg}; color: {bg}; }}\n"
     )
