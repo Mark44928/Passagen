@@ -34,7 +34,7 @@ def theme_css(name: str) -> str:
         f"Button {{ background: {accent}; color: {bg}; border: none; }}\n"
         f"Button:hover {{ background: {fg}; color: {bg}; }}\n"
         f"Checkbox {{ color: {fg}; }}\n"
-        f"Input {{ background: {bg}; color: {fg}; border: 1px solid {accent}; }}\n"
+        f"Input {{ background: {bg}; color: {fg}; border: solid {accent}; }}\n"
     )
 
 
