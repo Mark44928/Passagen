@@ -18,13 +18,15 @@ DEFAULT_PATH = os.path.join(os.path.expanduser("~"), ".config", "passagen", "vau
 def _vault(args) -> Vault:
     v = Vault(args.path)
     if not v.exists():
-        if args.command == "init":
+        if args.command in ("init", "tui"):
             master = getpass.getpass("New master password: ")
             v.create(master)
-            print(f"Vault created at {args.path}")
-            sys.exit(0)
-        print("No vault found. Run: passagen init", file=sys.stderr)
-        sys.exit(1)
+            if args.command == "init":
+                print(f"Vault created at {args.path}")
+                sys.exit(0)
+        else:
+            print("No vault found. Run: passagen init", file=sys.stderr)
+            sys.exit(1)
     master = getpass.getpass("Master password: ")
     try:
         v.unlock(master)
@@ -38,6 +40,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="passagen", description="A dependency-free password manager.")
     p.add_argument("--path", default=DEFAULT_PATH, help="vault file path")
     p.add_argument("--version", action="version", version=f"passagen {__version__}")
+    p.add_argument("--tui", action="store_true", help="launch the Textual TUI (alias for `tui`)")
     sub = p.add_subparsers(dest="command")
 
     sub.add_parser("init", help="create a new vault")
@@ -69,6 +72,9 @@ def main(argv=None) -> int:
     sub.add_parser("tui", help="launch the Textual TUI")
 
     args = p.parse_args(argv)
+
+    if args.tui and not args.command:
+        args.command = "tui"
 
     if args.command == "generate":
         if args.passphrase:
