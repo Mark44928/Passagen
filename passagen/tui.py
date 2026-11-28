@@ -25,7 +25,7 @@ BASE_CSS = """
 Input { height: 3; margin: 0 0 1 0; }
 Checkbox { height: 1; margin: 0 0 0 1; }
 Button { height: 3; width: 100%; margin: 1 0; content-align: center middle; }
-Select { height: 3; margin: 1 0; }
+Select { height: 3; margin: 1 2; width: 100%; }
 """
 
 
@@ -55,6 +55,7 @@ class PassagenApp(App):
 
     def compose(self) -> ComposeResult:
         yield Header(show_clock=False)
+        yield Select(options=[(n.capitalize(), n) for n in THEMES], value=self._theme, id="theme", allow_blank=False)
         yield VerticalScroll(
             Label("🔐 Passagen — password generator", id="title"),
             Input(placeholder="length (default 16)", id="length"),
@@ -68,7 +69,6 @@ class PassagenApp(App):
             Button("Pronounceable", id="pron"),
             Static("", id="result"),
             Button("Copy", id="copy"),
-            Select(options=[(n.capitalize(), n) for n in THEMES], value=self._theme, id="theme", allow_blank=False),
             id="panel",
         )
         yield Footer()
