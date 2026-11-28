@@ -19,12 +19,12 @@ THEMES = {
 }
 
 BASE_CSS = """
-#panel { width: 80; max-width: 90%; padding: 1 2; height: 1fr; }
+#panel { height: 1fr; padding: 1 2; }
 #title { height: 1; text-align: center; margin-bottom: 1; }
 #result { height: 3; text-align: center; margin: 1 0; }
-Input { height: 3; }
-Checkbox { height: 1; margin: 0 0; }
-Button { height: 3; margin: 1 0; }
+Input { height: 3; margin: 0 0 1 0; }
+Checkbox { height: 1; margin: 0 0 0 1; }
+Button { height: 3; width: 100%; margin: 1 0; content-align: center middle; }
 Select { height: 3; margin: 1 0; }
 """
 
@@ -33,13 +33,14 @@ def theme_css(name: str) -> str:
     bg, fg, accent = THEMES.get(name, THEMES["greenit"])
     return (
         f"Screen {{ background: {bg}; }}\n"
-        f"#panel {{ background: {bg}; border: round {accent}; }}\n"
+        f"#panel {{ background: {bg}; }}\n"
         f"#title {{ color: {accent}; }}\n"
         f"#result {{ color: {fg}; border: round {accent}; }}\n"
         f"Checkbox {{ color: {fg}; }}\n"
         f"Input {{ background: {bg}; color: {fg}; border: round {accent}; }}\n"
         f"Button {{ background: {accent}; color: {bg}; }}\n"
         f"Button:hover {{ background: {fg}; color: {bg}; }}\n"
+        f"Select {{ background: {bg}; color: {fg}; border: round {accent}; }}\n"
     )
 
 
