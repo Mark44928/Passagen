@@ -45,7 +45,7 @@ def theme_css(name: str) -> str:
 
 
 class PassagenApp(App):
-    BINDINGS = [("q", "quit", "Quit")]
+    BINDINGS = [("t", "cycle_theme", "Theme"), ("q", "quit", "Quit")]
 
     def __init__(self, theme: str = "greenit") -> None:
         super().__init__()
@@ -55,7 +55,6 @@ class PassagenApp(App):
 
     def compose(self) -> ComposeResult:
         yield Header(show_clock=False)
-        yield Select(options=[(n.capitalize(), n) for n in THEMES], value=self._theme, id="theme", allow_blank=False)
         yield VerticalScroll(
             Label("🔐 Passagen — password generator", id="title"),
             Input(placeholder="length (default 16)", id="length"),
@@ -72,6 +71,18 @@ class PassagenApp(App):
             id="panel",
         )
         yield Footer()
+
+    def on_mount(self) -> None:
+        self.call_after_refresh(self.query_one("#panel", VerticalScroll).focus)
+
+    def action_cycle_theme(self) -> None:
+        names = list(THEMES)
+        self._theme = names[(names.index(self._theme) + 1) % len(names)]
+        sheet = Stylesheet()
+        sheet.add_source(BASE_CSS + theme_css(self._theme))
+        self.stylesheet = sheet
+        self.refresh_css()
+        self.query_one("#title", Label).update(f"🔐 Passagen — password generator [{self._theme}]")
 
     def _length(self) -> int:
         raw = self.query_one("#length", Input).value.strip()
@@ -103,14 +114,6 @@ class PassagenApp(App):
         elif event.button.id == "copy":
             if self._value:
                 self.copy_to_clipboard(self._value.split("  (")[0])
-
-    def on_select_changed(self, event: Select.Changed) -> None:
-        if event.select.id == "theme":
-            sheet = Stylesheet()
-            sheet.add_source(BASE_CSS + theme_css(event.value))
-            self.stylesheet = sheet
-            self.refresh_css()
-
 
 def run(theme: str = "greenit") -> None:
     PassagenApp(theme).run()
