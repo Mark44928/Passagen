@@ -33,7 +33,7 @@ class TestGenerator(unittest.TestCase):
         self.assertEqual(len(generate(8, count=3)), 3)
 
     def test_grouping(self):
-        pw = generate(16, separator="-", group_size=4)
+        pw = generate(16, symbols=False, separator="-", group_size=4)
         self.assertEqual(pw.count("-"), 3)
 
 
