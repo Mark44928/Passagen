@@ -22,11 +22,12 @@ BASE_CSS = """
 VerticalScroll { height: 1fr; }
 #scroller { align-horizontal: center; }
 #panel { width: 100%; max-width: 90%; padding: 1 1; height: auto; }
-#title { text-style: bold; text-align: center; margin-bottom: 1; }
-#result { padding: 1 0; text-align: center; min-height: 3; margin: 1 0; width: 100%; }
-Checkbox { margin: 0 0; }
-Input { margin: 1 0; width: 100%; }
-Button { margin: 1 0; width: 100%; }
+#title { height: 1; text-style: bold; text-align: center; margin-bottom: 1; }
+#result { padding: 0 0; text-align: center; height: 3; margin: 1 0; width: 100%; }
+Checkbox { margin: 0 0; height: 1; }
+Input { margin: 1 0; width: 100%; height: 3; }
+Button { margin: 1 0; width: 100%; height: 3; }
+Select { height: auto; margin: 1 0; width: 100%; }
 #gen { text-style: bold; }
 """
 
