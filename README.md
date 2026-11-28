@@ -7,11 +7,20 @@
 
 <img src="docs/screenshot.png" width="760" alt="Passagen screenshot">
 
-A dependency-free password manager with **CLI**, **Textual TUI**, and an **exact HTML export**. Python 3 standard library only (Textual for the TUI).
+A dependency-free **password generator** — strong random passwords and xkcd-style passphrases in one command. Python 3 standard library only.
+
+```
+python3 -m passagen                 # generate a strong password (default)
+python3 -m passagen generate --length 24
+python3 -m passagen generate --no-symbols
+python3 -m passagen generate --passphrase --words 4
+```
+
+It also ships an **encrypted vault** (CLI + Textual TUI + exact HTML export) as a bonus — store and retrieve the passwords it generates.
 
 **Encryption:** PBKDF2-HMAC-SHA256 (200k iterations) key derivation, SHA256-counter keystream, HMAC-SHA256 integrity (encrypt-then-MAC). Wrong master password is rejected.
 
-## Install / run
+## Vault (bonus)
 
 ```
 python3 -m passagen init                 # create a vault (~/.config/passagen/vault.json)

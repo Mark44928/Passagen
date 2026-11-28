@@ -37,7 +37,7 @@ def _vault(args) -> Vault:
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(prog="passagen", description="A dependency-free password manager.")
+    p = argparse.ArgumentParser(prog="passagen", description="A dependency-free password generator (with an encrypted vault + TUI).")
     p.add_argument("--path", default=DEFAULT_PATH, help="vault file path")
     p.add_argument("--version", action="version", version=f"passagen {__version__}")
     p.add_argument("--tui", action="store_true", help="launch the Textual TUI (alias for `tui`)")
@@ -75,6 +75,10 @@ def main(argv=None) -> int:
 
     if args.tui and not args.command:
         args.command = "tui"
+
+    if not args.command:
+        print(generate())
+        return 0
 
     if args.command == "generate":
         if args.passphrase:
