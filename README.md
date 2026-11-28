@@ -17,6 +17,8 @@ python3 -m passagen generate --pronounceable
 python3 -m passagen generate --entropy
 ```
 
+<img src="docs/screenshot-cli.png" width="640" alt="Passagen CLI screenshot">
+
 ## Options
 
 **Character mode**
