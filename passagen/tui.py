@@ -1,9 +1,9 @@
-"""Textual TUI for Passagen — an interactive, themeable password generator."""
+"""Textual TUI for Passagen — a polished, themeable password generator."""
 
 from __future__ import annotations
 
 from textual.app import App, ComposeResult
-from textual.containers import VerticalScroll
+from textual.containers import Horizontal, VerticalScroll
 from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Static
 
 from .generator import entropy_bits, generate, passphrase, pronounceable
@@ -18,23 +18,45 @@ THEMES = {
 }
 
 BASE_CSS = """
+Screen { background: $surface; }
 VerticalScroll { height: 1fr; }
-#gen-form { height: auto; padding: 1 2; }
-Button { width: 100%; margin: 1 0; }
-Checkbox { margin: 0 1; }
-#result { padding: 1 0; text-align: center; }
+#scroller { align-horizontal: center; }
+#panel {
+    width: 72;
+    max-width: 92%;
+    border: round $accent;
+    padding: 1 2;
+    background: $surface;
+}
+#title { text-style: bold; color: $accent; text-align: center; margin-bottom: 1; }
+#result {
+    border: round $accent;
+    padding: 1 1;
+    text-align: center;
+    color: $text;
+    min-height: 3;
+    margin: 1 0;
+}
+#toggles { height: auto; margin: 1 0; }
+Checkbox { margin: 0 2; color: $text; }
+Input { border: round $accent; margin: 1 0; background: $surface; color: $text; }
+Button { min-width: 20; margin: 1 1; background: $accent; color: $surface; border: none; }
+Button:hover { background: $text; color: $surface; }
+#gen { text-style: bold; }
 """
 
 
 def theme_css(name: str) -> str:
     bg, fg, accent = THEMES.get(name, THEMES["greenit"])
     return (
-        f"App {{ background: {bg}; color: {fg}; }}\n"
-        f"Label, #result {{ color: {accent}; }}\n"
-        f"Button {{ background: {accent}; color: {bg}; border: none; }}\n"
+        f"Screen {{ background: {bg}; }}\n"
+        f"#panel {{ background: {bg}; border: round {accent}; }}\n"
+        f"#title, #result {{ color: {accent}; }}\n"
+        f"#result {{ color: {fg}; }}\n"
+        f"Checkbox, Input {{ color: {fg}; background: {bg}; }}\n"
+        f"Input {{ border: round {accent}; }}\n"
+        f"Button {{ background: {accent}; color: {bg}; }}\n"
         f"Button:hover {{ background: {fg}; color: {bg}; }}\n"
-        f"Checkbox {{ color: {fg}; }}\n"
-        f"Input {{ background: {bg}; color: {fg}; border: solid {accent}; }}\n"
     )
 
 
@@ -47,23 +69,33 @@ class PassagenApp(App):
         self.CSS = BASE_CSS + theme_css(theme)
 
     def compose(self) -> ComposeResult:
-        yield Header()
+        yield Header(show_clock=False)
         yield VerticalScroll(
-            Label("Password generator"),
-            Input(placeholder="length (default 16)", id="length"),
-            Checkbox("Uppercase", value=True, id="upper"),
-            Checkbox("Lowercase", value=True, id="lower"),
-            Checkbox("Digits", value=True, id="digits"),
-            Checkbox("Symbols", value=True, id="symbols"),
-            Checkbox("Exclude ambiguous (Il1O0o)", value=True, id="ambig"),
-            Button("Generate", id="gen", variant="primary"),
-            Button("Passphrase", id="phrase"),
-            Button("Pronounceable", id="pron"),
-            Static("", id="result"),
-            Button("Copy", id="copy"),
-            Input(placeholder="theme: greenit/bluney/yellen/dracula/nord/mono", id="theme"),
-            Button("Apply theme", id="apply"),
-            id="gen-form",
+            Vertical(
+                Label("🔐 Passagen — password generator", id="title"),
+                Input(placeholder="length (default 16)", id="length"),
+                Horizontal(
+                    Checkbox("Upper", value=True, id="upper"),
+                    Checkbox("Lower", value=True, id="lower"),
+                    Checkbox("Digits", value=True, id="digits"),
+                    Checkbox("Symbols", value=True, id="symbols"),
+                    id="toggles",
+                ),
+                Checkbox("Exclude ambiguous (Il1O0o)", value=True, id="ambig"),
+                Button("Generate", id="gen", variant="primary"),
+                Horizontal(
+                    Button("Passphrase", id="phrase"),
+                    Button("Pronounceable", id="pron"),
+                ),
+                Static("", id="result"),
+                Button("Copy", id="copy"),
+                Horizontal(
+                    Input(placeholder="theme: greenit/bluney/yellen/dracula/nord/mono", id="theme"),
+                    Button("Apply", id="apply"),
+                ),
+                id="panel",
+            ),
+            id="scroller",
         )
         yield Footer()
 
