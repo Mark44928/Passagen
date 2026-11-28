@@ -11,6 +11,8 @@ async def main() -> None:
     for theme in ("greenit", "dracula", "nord", "mono"):
         async with PassagenApp(theme).run_test() as pilot:
             await pilot.pause()
+        async with PassagenApp(theme).run_test(size=(36, 20)) as pilot:
+            await pilot.pause()
 
 
 if __name__ == "__main__":

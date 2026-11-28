@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from textual.app import App, ComposeResult
-from textual.containers import Horizontal, Vertical, VerticalScroll
+from textual.containers import HorizontalScroll, Vertical, VerticalScroll
 from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Static
 
 from .generator import entropy_bits, generate, passphrase, pronounceable
@@ -59,7 +59,7 @@ class PassagenApp(App):
             Vertical(
                 Label("🔐 Passagen — password generator", id="title"),
                 Input(placeholder="length (default 16)", id="length"),
-                Horizontal(
+                HorizontalScroll(
                     Checkbox("Upper", value=True, id="upper"),
                     Checkbox("Lower", value=True, id="lower"),
                     Checkbox("Digits", value=True, id="digits"),
@@ -68,13 +68,13 @@ class PassagenApp(App):
                 ),
                 Checkbox("Exclude ambiguous (Il1O0o)", value=True, id="ambig"),
                 Button("Generate", id="gen", variant="primary"),
-                Horizontal(
+                HorizontalScroll(
                     Button("Passphrase", id="phrase"),
                     Button("Pronounceable", id="pron"),
                 ),
                 Static("", id="result"),
                 Button("Copy", id="copy"),
-                Horizontal(
+                HorizontalScroll(
                     Input(placeholder="theme: greenit/bluney/yellen/dracula/nord/mono", id="theme"),
                     Button("Apply", id="apply"),
                 ),
