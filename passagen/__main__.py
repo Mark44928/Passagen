@@ -8,7 +8,7 @@ import os
 import sys
 
 from . import __version__
-from .generator import generate, passphrase
+from .generator import entropy_bits, generate, passphrase, passphrase_entropy, pronounceable
 from .html_export import export_html
 from .vault import Vault
 
@@ -59,12 +59,30 @@ def main(argv=None) -> int:
     d = sub.add_parser("delete", help="delete an entry")
     d.add_argument("title")
 
-    gen = sub.add_parser("generate", help="generate a password")
+    gen = sub.add_parser("generate", help="generate a password (extremely customizable)")
     gen.add_argument("--length", type=int, default=16)
+    gen.add_argument("--no-upper", action="store_true")
+    gen.add_argument("--no-lower", action="store_true")
     gen.add_argument("--no-digits", action="store_true")
     gen.add_argument("--no-symbols", action="store_true")
+    gen.add_argument("--exclude-ambiguous", dest="exclude_ambiguous", action="store_true", default=True)
+    gen.add_argument("--include-ambiguous", dest="exclude_ambiguous", action="store_false")
+    gen.add_argument("--exclude-similar", action="store_true")
+    gen.add_argument("--min-digits", type=int, default=0)
+    gen.add_argument("--min-symbols", type=int, default=0)
+    gen.add_argument("--custom", default="", help="extra allowed characters")
+    gen.add_argument("--forbid", default="", help="characters to forbid")
+    gen.add_argument("--max-consecutive", type=int, default=0)
+    gen.add_argument("--separator", default="", help="group separator")
+    gen.add_argument("--group", type=int, default=0, help="group size")
+    gen.add_argument("--count", type=int, default=1)
     gen.add_argument("--passphrase", action="store_true")
     gen.add_argument("--words", type=int, default=4)
+    gen.add_argument("--capitalize", action="store_true")
+    gen.add_argument("--append-number", action="store_true")
+    gen.add_argument("--append-symbol", action="store_true")
+    gen.add_argument("--pronounceable", action="store_true")
+    gen.add_argument("--entropy", action="store_true", help="show entropy bits")
 
     ex = sub.add_parser("export-html", help="export the vault to an HTML page")
     ex.add_argument("output")
@@ -77,14 +95,32 @@ def main(argv=None) -> int:
         args.command = "tui"
 
     if not args.command:
-        print(generate())
+        pw = generate()
+        print(pw)
+        print(f"entropy: {entropy_bits():.1f} bits", file=sys.stderr)
         return 0
 
     if args.command == "generate":
         if args.passphrase:
-            print(passphrase(args.words))
+            print(passphrase(args.words, args.separator or "-", args.capitalize, args.append_number, args.append_symbol))
+            if args.entropy:
+                print(f"entropy: {passphrase_entropy(args.words):.1f} bits", file=sys.stderr)
+            return 0
+        if args.pronounceable:
+            print(pronounceable(args.length, not args.no_upper, not args.no_digits, not args.no_symbols))
+            return 0
+        result = generate(
+            args.length, not args.no_upper, not args.no_lower, not args.no_digits, not args.no_symbols,
+            args.exclude_ambiguous, args.exclude_similar, args.min_digits, args.min_symbols,
+            args.custom, args.forbid, args.max_consecutive, args.separator, args.group, args.count,
+        )
+        if args.count > 1:
+            for pw in result:
+                print(pw)
         else:
-            print(generate(args.length, not args.no_digits, not args.no_symbols))
+            print(result)
+        if args.entropy:
+            print(f"entropy: {entropy_bits(args.length, not args.no_upper, not args.no_lower, not args.no_digits, not args.no_symbols, args.exclude_ambiguous, args.exclude_similar, args.custom, args.forbid):.1f} bits", file=sys.stderr)
         return 0
 
     if args.command == "init":
