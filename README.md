@@ -1,5 +1,7 @@
 # Passagen
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Dependency-free password generator — strong passwords, xkcd-style passphrases, and pronounceable passwords. Extremely customizable. Python stdlib only.**
 
 Works on Termux + Linux.
