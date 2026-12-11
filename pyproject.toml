@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "passagen"
+version = "0.1.0"
+description = "Dependency-free password generator for Termux and Linux: strong passwords, passphrases and pronounceable passwords. Stdlib only."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Mark44928" }]
+keywords = ["termux", "linux", "cli"]
+
+[project.scripts]
+passagen = "passagen.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["passagen*"]
