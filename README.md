@@ -17,8 +17,6 @@ Works on Termux + Linux.
 
 ## Screenshots
 
-![Passagen site (live)](docs/screenshot-web.png)
-
 ![Passagen CLI](docs/screenshot-term.png)
 
 ## Quick start
