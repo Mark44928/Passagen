@@ -13,6 +13,14 @@ Works on Termux + Linux.
 
 <img src="docs/screenshot.png" width="760" alt="Passagen screenshot">
 
+<!-- screenshots -->
+
+## Screenshots
+
+![Passagen site (live)](docs/screenshot-web.png)
+
+![Passagen CLI](docs/screenshot-term.png)
+
 ## Quick start
 
 ```bash
