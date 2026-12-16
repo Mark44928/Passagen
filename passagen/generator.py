@@ -18,13 +18,20 @@ SYMBOLS = "!@#$%^&*()-_=+[]{};:,.?"
 VOWELS = "aeiou"
 CONSONANTS = "bcdfghjklmnpqrstvwxyz"
 
+# Bound on the rejection sampler per password. Tight minimum-count constraints
+# can make the per-attempt success probability vanishingly small (an unbounded
+# loop would hang forever); beyond this cap the constraints are reported as
+# too restrictive instead. 50k attempts still cover realistic cases such as
+# min_digits=8 out of length=16.
+_MAX_SAMPLE_ATTEMPTS = 50_000
+
 WORDLIST = (
     "correct horse battery staple happy penguin tux kernel matrix pixel cloud "
     "forest river stone wind fire earth water light dark star moon sun tree "
     "book page code data byte bit node link path root user admin guest "
     "apple orange lemon melon peach berry grape cherry plum pear fig date "
     "cat dog bird fish bear wolf fox deer mouse rabbit turtle snake "
-    "red blue green gold silver bronze copper iron steel stone wood glass"
+    "red blue green gold silver bronze copper iron steel wood glass"
 ).split()
 
 
@@ -49,7 +56,10 @@ def _build_pool(
         chars = "".join(c for c in chars if c not in SIMILAR)
     if forbid:
         chars = "".join(c for c in chars if c not in forbid)
-    return chars
+    # Overlapping sets (e.g. custom characters that are already present in an
+    # enabled set) would otherwise bias sampling towards the duplicated
+    # characters and inflate the entropy estimate.
+    return "".join(dict.fromkeys(chars))
 
 
 def _apply_grouping(chars: str, separator: str, group_size: int) -> str:
@@ -75,12 +85,44 @@ def generate(
     group_size: int = 0,
     count: int = 1,
 ) -> list[str] | str:
+    if length < 1:
+        raise ValueError("length must be at least 1")
+    if count < 1:
+        raise ValueError("count must be at least 1")
     pool = _build_pool(upper, lower, digits, symbols, exclude_ambiguous, exclude_similar, custom_allowed, forbid)
     if not pool:
-        pool = string.ascii_lowercase
+        raise ValueError(
+            "empty character pool: enable at least one character set "
+            "(upper/lower/digits/symbols) or add characters with custom "
+            "(and check forbid/exclusions)"
+        )
+    # Fail fast on constraints the pool can never satisfy — the rejection
+    # sampling loop below would otherwise spin forever.
+    if min_digits > 0 and not any(c in string.digits for c in pool):
+        raise ValueError(
+            "min-digits cannot be satisfied: the character pool contains no digits"
+        )
+    if min_symbols > 0 and not any(c in SYMBOLS for c in pool):
+        raise ValueError(
+            "min-symbols cannot be satisfied: the character pool contains no symbols"
+        )
+    if min_digits + min_symbols > length:
+        raise ValueError(
+            "min-digits + min-symbols exceed the password length"
+        )
+    if max_consecutive == 1:
+        raise ValueError(
+            "max-consecutive 1 is unsatisfiable: every password contains runs "
+            "of at least one character (use 2 to forbid adjacent repeats)"
+        )
+    if max_consecutive > 1 and len(set(pool)) < 2 and length >= max_consecutive:
+        raise ValueError(
+            "max-consecutive cannot be satisfied: the character pool has "
+            "fewer than two distinct characters"
+        )
     results = []
     for _ in range(count):
-        while True:
+        for _attempt in range(_MAX_SAMPLE_ATTEMPTS):
             chars = [secrets.choice(pool) for _ in range(length)]
             if max_consecutive > 0:
                 ok = all(
@@ -95,6 +137,12 @@ def generate(
                 continue
             results.append(_apply_grouping("".join(chars), separator, group_size))
             break
+        else:
+            raise ValueError(
+                "could not sample a password matching the constraints within "
+                f"{_MAX_SAMPLE_ATTEMPTS} attempts; relax min-digits, "
+                "min-symbols or max-consecutive"
+            )
     return results if count > 1 else results[0]
 
 
@@ -106,6 +154,8 @@ def passphrase(
     append_symbol: bool = False,
     wordlist: list[str] | None = None,
 ) -> str:
+    if words < 1:
+        raise ValueError("words must be at least 1")
     wl = wordlist or WORDLIST
     picked = [secrets.choice(wl) for _ in range(words)]
     if capitalize:
@@ -120,6 +170,8 @@ def passphrase(
 
 
 def pronounceable(length: int = 14, upper: bool = True, digits: bool = True, symbols: bool = True) -> str:
+    if length < 1:
+        raise ValueError("length must be at least 1")
     out = []
     while len(out) < length:
         out.append(secrets.choice(CONSONANTS))
@@ -132,6 +184,22 @@ def pronounceable(length: int = 14, upper: bool = True, digits: bool = True, sym
     if symbols:
         s += secrets.choice(SYMBOLS)
     return s
+
+
+def pronounceable_entropy(length: int, digits: bool = True, symbols: bool = True) -> float:
+    """Entropy of a pronounceable password: syllable pairs, plus digit/symbol tails.
+
+    capitalize() is deterministic and contributes no entropy.
+    """
+    pairs, rem = divmod(length, 2)
+    bits = pairs * math.log2(len(CONSONANTS) * len(VOWELS))
+    if rem:
+        bits += math.log2(len(CONSONANTS))
+    if digits:
+        bits += math.log2(10)
+    if symbols:
+        bits += math.log2(len(SYMBOLS))
+    return bits
 
 
 def entropy_bits(
@@ -147,10 +215,38 @@ def entropy_bits(
 ) -> float:
     pool = _build_pool(upper, lower, digits, symbols, exclude_ambiguous, exclude_similar, custom_allowed, forbid)
     if not pool:
-        pool = string.ascii_lowercase
+        raise ValueError(
+            "empty character pool: enable at least one character set "
+            "(upper/lower/digits/symbols) or add characters with custom "
+            "(and check forbid/exclusions)"
+        )
     return length * math.log2(len(pool))
 
 
-def passphrase_entropy(words: int, wordlist: list[str] | None = None) -> float:
+def passphrase_entropy(
+    words: int,
+    wordlist: list[str] | None = None,
+    include_number: bool = False,
+    append_symbol: bool = False,
+) -> float:
+    """Entropy of a passphrase; counts the appended digit/symbol when used."""
     wl = wordlist or WORDLIST
-    return words * math.log2(len(wl))
+    bits = words * math.log2(len(wl))
+    if include_number:
+        bits += math.log2(10)
+    if append_symbol:
+        bits += math.log2(len(SYMBOLS))
+    return bits
+
+
+def strength_label(bits: float) -> str:
+    """Map an entropy value (in bits) to a human-readable strength label."""
+    if bits < 45:
+        return "very weak"
+    if bits < 60:
+        return "weak"
+    if bits < 80:
+        return "fair"
+    if bits < 128:
+        return "strong"
+    return "very strong"

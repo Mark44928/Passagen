@@ -1,7 +1,7 @@
-"""Passagen — a dependency-free password manager (CLI + Textual TUI + HTML export).
+"""Passagen — a dependency-free password generator (CLI + Textual TUI).
 
-Stdlib-only authenticated encryption: PBKDF2-HMAC-SHA256 key derivation,
-SHA256-counter keystream, HMAC-SHA256 integrity (encrypt-then-MAC).
+Strong passwords, xkcd-style passphrases and pronounceable passwords.
+Python stdlib only; secrets come from the ``secrets`` module.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

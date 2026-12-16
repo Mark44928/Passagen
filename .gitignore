@@ -10,3 +10,5 @@ venv/
 Thumbs.db
 *.swp
 *~
+# Build artifacts
+build/

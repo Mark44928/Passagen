@@ -6,8 +6,7 @@
 
 Works on Termux + Linux.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v1.0.0-63C9A8.svg)](https://github.com/Mark44928/Passagen/releases)
+[![Release](https://img.shields.io/badge/Release-v1.1.0-63C9A8.svg)](https://github.com/Mark44928/Passagen/releases)
 
 **→ Live page:** https://mark44928.github.io/Passagen/
 
@@ -26,7 +25,9 @@ python3 -m passagen                 # generate a strong password (default)
 python3 -m passagen generate --length 24
 python3 -m passagen generate --passphrase --words 4 --capitalize
 python3 -m passagen generate --pronounceable
-python3 -m passagen generate --entropy
+python3 -m passagen generate --entropy          # bits + strength label
+python3 -m passagen generate --length 24 --copy # copy straight to clipboard
+python3 -m passagen generate --length 20 --save-defaults  # remember these
 ```
 
 <img src="docs/screenshot-cli.png" width="640" alt="Passagen CLI screenshot">
@@ -34,26 +35,53 @@ python3 -m passagen generate --entropy
 ## Options
 
 **Character mode**
-- `--length N` (default 16)
+- `--length N` (default 16, range 1–256)
 - `--no-upper` / `--no-lower` / `--no-digits` / `--no-symbols`
 - `--min-digits N` / `--min-symbols N`
 - `--exclude-ambiguous` (default) / `--include-ambiguous`
 - `--exclude-similar`
 - `--custom "chars"` / `--forbid "chars"`
-- `--max-consecutive N`
-- `--separator X --group N`
-- `--count N`
+- `--max-consecutive N` — forbid runs of N or more identical characters
+  (e.g. `2` forbids adjacent repeats; `1` is rejected as unsatisfiable)
+- `--separator X --group N` (grouping requires a separator)
+- `--count N` (1–100)
 
 **Passphrase mode**
-- `--passphrase --words N` (default 4)
+- `--passphrase --words N` (default 4, range 1–20)
 - `--capitalize` / `--append-number` / `--append-symbol`
 - `--separator X`
 
 **Pronounceable mode**
-- `--pronounceable`
+- `--pronounceable` (mutually exclusive with `--passphrase`)
 
 **Entropy**
-- `--entropy`
+- `--entropy` — prints bits and a strength label:
+  `entropy: 105.7 bits (strong)`. Labels: very weak < 45, weak < 60,
+  fair < 80, strong < 128, very strong ≥ 128 bits.
+
+**Clipboard (opt-in)**
+- `--copy` — copies the generated secret to the system clipboard.
+  Uses `termux-clipboard-set` (Termux, via the `termux-api` package +
+  Termux:API add-on), then falls back to `wl-copy`, `xclip`, `xsel` or
+  `pbcopy`. If none is installed, generation still works and a hint is
+  printed on stderr. The secret is piped through stdin only — never as a
+  command-line argument, never written to disk, and never logged.
+  On Termux the Termux:API *app* must be installed and authorized for the
+  copy to actually happen; note that `termux-clipboard-set` can still exit
+  successfully when the app is missing, so a "copied" message is not
+  proof the clipboard received the text.
+
+**Persisted defaults**
+- `--save-defaults` — store the resolved generation options (never the
+  generated secrets) in a config file: `$PASSAGEN_CONFIG`, `--config PATH`,
+  or `~/.config/passagen/config.json` (0600 permissions). Saved options
+  become the defaults for every invocation, including bare `passagen`;
+  command-line flags always win.
+
+## Validation
+
+Out-of-range values fail fast with a clear message, e.g.
+`passagen: error: --length must be between 1 and 256` (exit code 2).
 
 ## TUI
 
@@ -61,7 +89,10 @@ python3 -m passagen generate --entropy
 python3 -m passagen tui
 ```
 
-Interactive Textual generator with live entropy and copy-to-clipboard. Themes: `greenit`, `bluney`, `yellen`, `dracula`, `nord`, `mono`.
+Interactive Textual generator with live entropy and copy-to-clipboard.
+Themes: `greenit`, `bluney`, `yellen`, `dracula`, `nord`, `mono`.
+The TUI is the only part that needs a third-party package (the CLI itself
+stays stdlib-only): `pip install 'passagen[tui]'`.
 
 ## Related Mark44928 projects
 

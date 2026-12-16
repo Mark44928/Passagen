@@ -3,10 +3,19 @@
 from __future__ import annotations
 
 from textual.app import App, ComposeResult
-from textual.containers import Vertical, VerticalScroll
+from textual.containers import VerticalScroll
 from textual.css.stylesheet import Stylesheet
-from textual.widgets import Button, Checkbox, Footer, Header, Input, Label, Select, Static
+from textual.widgets import (
+    Button,
+    Checkbox,
+    Footer,
+    Header,
+    Input,
+    Label,
+    Static,
+)
 
+from .clipboard import set_clipboard
 from .generator import entropy_bits, generate, passphrase, pronounceable
 
 THEMES = {
@@ -86,14 +95,29 @@ class PassagenApp(App):
         self.query_one("#title", Label).update(f"🔐 Passagen — password generator · {self._theme}")
 
     def action_quick_generate(self) -> None:
+        self._generate()
+
+    def _generate(self) -> None:
         o = self._opts()
-        pw = generate(self._length(), o["upper"], o["lower"], o["digits"], o["symbols"], o["exclude_ambiguous"])
-        bits = entropy_bits(self._length(), o["upper"], o["lower"], o["digits"], o["symbols"], o["exclude_ambiguous"])
-        self._show(f"{pw}  ({bits:.0f} bits)")
+        try:
+            pw = generate(self._length(), o["upper"], o["lower"], o["digits"], o["symbols"], o["exclude_ambiguous"])
+            bits = entropy_bits(self._length(), o["upper"], o["lower"], o["digits"], o["symbols"], o["exclude_ambiguous"])
+        except ValueError as exc:
+            # e.g. every character set unchecked: show the reason instead of
+            # crashing, and drop any stale secret from the copy buffer.
+            self._show_error(str(exc))
+            return
+        self._show(pw, f"{bits:.0f} bits")
 
     def _length(self) -> int:
         raw = self.query_one("#length", Input).value.strip()
-        return int(raw) if raw.isdigit() else 16
+        # isdigit() also accepts unicode digits (e.g. "²") that int() rejects,
+        # and 0 / out-of-range values must not reach generate().
+        try:
+            value = int(raw)
+        except ValueError:
+            return 16
+        return value if 1 <= value <= 256 else 16
 
     def _opts(self):
         return dict(
@@ -104,23 +128,37 @@ class PassagenApp(App):
             exclude_ambiguous=self.query_one("#ambig", Checkbox).value,
         )
 
-    def _show(self, value: str) -> None:
+    def _show(self, value: str, suffix: str = "") -> None:
+        # _value holds the raw secret only (never the display suffix), so Copy
+        # cannot accidentally include the entropy annotation.
         self._value = value
-        self.query_one("#result", Static).update(value)
+        display = f"{value}  ({suffix})" if suffix else value
+        self.query_one("#result", Static).update(display)
 
-    def on_button_pressed(self, event: Button.ButtonPressed) -> None:
+    def _show_error(self, message: str) -> None:
+        self._value = ""
+        self.query_one("#result", Static).update(message)
+
+    def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "gen":
-            o = self._opts()
-            pw = generate(self._length(), o["upper"], o["lower"], o["digits"], o["symbols"], o["exclude_ambiguous"])
-            bits = entropy_bits(self._length(), o["upper"], o["lower"], o["digits"], o["symbols"], o["exclude_ambiguous"])
-            self._show(f"{pw}  ({bits:.0f} bits)")
+            self._generate()
         elif event.button.id == "phrase":
             self._show(passphrase(4))
         elif event.button.id == "pron":
             self._show(pronounceable(self._length()))
         elif event.button.id == "copy":
-            if self._value:
-                self.copy_to_clipboard(self._value.split("  (")[0])
+            if not self._value:
+                self.notify("nothing to copy — generate a password first")
+                return
+            # Same tool chain as the CLI (termux-clipboard-set first); the
+            # secret travels through stdin only, never argv or a file.
+            if set_clipboard(self._value):
+                self.notify("copied to clipboard")
+            else:
+                self.notify(
+                    "clipboard unavailable — install termux-api (Termux) "
+                    "or xclip/xsel/wl-clipboard"
+                )
 
 def run(theme: str = "greenit") -> None:
     PassagenApp(theme).run()
