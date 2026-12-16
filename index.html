@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Passagen — password generator for Termux and Linux</title>
-<meta name="description" content="Dependency-free password generator: strong passwords, passphrases and pronounceable passwords. Python stdlib only.">
+<meta name="description" content="Dependency-free password generator: strong passwords, passphrases and pronounceable passwords — generated in your browser or from the CLI. Python stdlib only.">
 <meta name="author" content="Mark44928">
 <meta name="theme-color" content="#b45309">
 <meta name="robots" content="index,follow">
@@ -12,41 +12,37 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mark44928">
 <meta property="og:title" content="Passagen — password generator for Termux and Linux">
-<meta property="og:description" content="Dependency-free password generator: strong passwords, passphrases and pronounceable passwords. Python stdlib only.">
+<meta property="og:description" content="Dependency-free password generator: strong passwords, passphrases and pronounceable passwords — generated in your browser or from the CLI. Python stdlib only.">
 <meta property="og:url" content="https://mark44928.github.io/Passagen/">
 <meta property="og:image" content="https://mark44928.github.io/Passagen/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="300">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Passagen — password generator for Termux and Linux">
-<meta name="twitter:description" content="Dependency-free password generator: strong passwords, passphrases and pronounceable passwords. Python stdlib only.">
+<meta name="twitter:description" content="Dependency-free password generator: strong passwords, passphrases and pronounceable passwords — generated in your browser or from the CLI. Python stdlib only.">
 <meta name="twitter:image" content="https://mark44928.github.io/Passagen/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Passagen", "url": "https://mark44928.github.io/Passagen/", "description": "Dependency-free password generator: strong passwords, passphrases and pronounceable passwords. Python stdlib only.", "author": {"@type": "Person", "name": "Mark44928", "url": "https://github.com/Mark44928"}, "license": "https://github.com/Mark44928/Passagen/blob/main/LICENSE", "programmingLanguage": "Python", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android, Linux"}</script>
-<style>
-:root{--bg:#f4f1ea;--card:#fffdf9;--fg:#1d1b16;--muted:#6b6558;--accent:#b45309;--line:#e7e1d5}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:780px;margin:2rem auto;background:var(--card);color:var(--fg);line-height:1.7;padding:2.5rem 2.75rem;border-radius:10px;box-shadow:0 1px 3px rgba(29,27,22,.08);border-top:3px solid var(--accent);-webkit-font-smoothing:antialiased}
-h1{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:2.1rem;font-weight:700;margin:0 0 .4rem;letter-spacing:-.01em}
-h2{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-size:1.2rem;font-weight:600;margin:2rem 0 .8rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
-p,li{color:var(--muted)}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-pre{background:#1d1b16;color:#e7e1d5;border-radius:8px;padding:1.1rem 1.25rem;overflow-x:auto;font-size:.85rem;line-height:1.5}
-code{background:#f0ece2;padding:.1em .35em;border-radius:4px;font-size:.9em;color:#1d1b16}
-hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
-ul{padding-left:1.25rem}
-li{margin:.3rem 0}
-footer{color:var(--muted);font-size:.85rem;margin-top:3rem}
-img{max-width:100%}
-.badges{margin:.5rem 0 1rem}
-.badges img{vertical-align:middle}
-@media(max-width:600px){body{margin:0;border-radius:0;padding:1.5rem}}
-</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Passagen", "url": "https://mark44928.github.io/Passagen/", "description": "Dependency-free password generator: strong passwords, passphrases and pronounceable passwords — generated in your browser or from the CLI. Python stdlib only.", "author": {"@type": "Person", "name": "Mark44928", "url": "https://github.com/Mark44928"}, "license": "https://github.com/Mark44928/Passagen/blob/main/LICENSE", "programmingLanguage": "Python", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android, Linux"}</script>
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-<h1>Passagen</h1>
+<section aria-labelledby="app-title">
+<div class="app-head">
+<h1 id="app-title">Passagen</h1>
+<div class="theme-field">
+<label for="theme-select">Theme</label>
+<select id="theme-select">
+<option value="paper">Paper (default)</option>
+<option value="greenit">greenit</option>
+<option value="bluney">bluney</option>
+<option value="yellen">yellen</option>
+<option value="dracula">dracula</option>
+<option value="nord">nord</option>
+<option value="mono">mono</option>
+</select>
+</div>
+</div>
+
 <div class="badges">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
 </div>
@@ -54,12 +50,180 @@ img{max-width:100%}
 
 <p><a href="https://github.com/Mark44928/Passagen">Source</a></p>
 
+<p class="security-note">Generated entirely in your browser with the Web Crypto CSPRNG — nothing is sent anywhere, nothing is stored.</p>
+
+<div class="tabs" role="tablist" aria-label="Generation mode">
+<button class="tab" type="button" role="tab" id="tab-strong" aria-controls="panel-strong" aria-selected="true">Strong</button>
+<button class="tab" type="button" role="tab" id="tab-passphrase" aria-controls="panel-passphrase" aria-selected="false" tabindex="-1">Passphrase</button>
+<button class="tab" type="button" role="tab" id="tab-pronounceable" aria-controls="panel-pronounceable" aria-selected="false" tabindex="-1">Pronounceable</button>
+</div>
+
+<div class="panel" id="panel-strong" role="tabpanel" aria-labelledby="tab-strong">
+<div class="panel-grid">
+<div class="field wide">
+<label for="s-length">Length (1–256)</label>
+<div class="range-row">
+<input type="number" id="s-length" min="1" max="256" step="1" value="16">
+<input type="range" id="s-length-range" min="1" max="256" step="1" value="16" aria-label="Password length slider">
+</div>
+</div>
+<div class="field wide">
+<span class="visually-hidden" id="s-sets-label">Character sets</span>
+<div class="check-group" role="group" aria-labelledby="s-sets-label">
+<label class="check"><input type="checkbox" id="s-upper" checked> Uppercase A–Z</label>
+<label class="check"><input type="checkbox" id="s-lower" checked> Lowercase a–z</label>
+<label class="check"><input type="checkbox" id="s-digits" checked> Digits 0–9</label>
+<label class="check"><input type="checkbox" id="s-symbols" checked> Symbols !@#…</label>
+</div>
+</div>
+<div class="field wide">
+<span class="visually-hidden" id="s-excl-label">Exclusions</span>
+<div class="check-group" role="group" aria-labelledby="s-excl-label">
+<label class="check"><input type="checkbox" id="s-excl-amb" checked> Exclude ambiguous (Il1O0o)</label>
+<label class="check"><input type="checkbox" id="s-excl-sim"> Exclude similar (iIlL1oO0)</label>
+</div>
+</div>
+<div class="field">
+<label for="s-min-digits">Min digits (0 = no minimum)</label>
+<input type="number" id="s-min-digits" min="0" step="1" value="0">
+</div>
+<div class="field">
+<label for="s-min-symbols">Min symbols (0 = no minimum)</label>
+<input type="number" id="s-min-symbols" min="0" step="1" value="0">
+</div>
+<div class="field">
+<label for="s-custom">Custom allowed characters</label>
+<input type="text" id="s-custom" value="" autocomplete="off" spellcheck="false">
+</div>
+<div class="field">
+<label for="s-forbid">Forbidden characters</label>
+<input type="text" id="s-forbid" value="" autocomplete="off" spellcheck="false">
+</div>
+<div class="field">
+<label for="s-mc">Max consecutive (0 = off, 2 = no repeats)</label>
+<input type="number" id="s-mc" min="0" step="1" value="0">
+</div>
+<div class="field">
+<label for="s-count">Count</label>
+<input type="number" id="s-count" min="1" step="1" value="1">
+</div>
+<div class="field">
+<label for="s-separator">Group separator</label>
+<input type="text" id="s-separator" value="" autocomplete="off" spellcheck="false">
+</div>
+<div class="field">
+<label for="s-group">Group size (0 = off)</label>
+<input type="number" id="s-group" min="0" step="1" value="0">
+</div>
+</div>
+<div class="actions">
+<button class="btn" type="button" id="s-generate">Generate</button>
+</div>
+<div class="error-msg" id="s-error" aria-live="polite"></div>
+<div class="output" id="s-output"><p class="output-empty">Press Generate to create a password.</p></div>
+<div class="meter-wrap">
+<div class="meter" id="s-meter"><div id="s-meter-fill"></div></div>
+<div class="meter-label" id="s-entropy" aria-live="polite"></div>
+</div>
+</div>
+
+<div class="panel" id="panel-passphrase" role="tabpanel" aria-labelledby="tab-passphrase" hidden>
+<div class="panel-grid">
+<div class="field">
+<label for="p-words">Words (1–20)</label>
+<input type="number" id="p-words" min="1" max="20" step="1" value="4">
+</div>
+<div class="field">
+<label for="p-separator">Separator</label>
+<input type="text" id="p-separator" value="-" autocomplete="off" spellcheck="false">
+</div>
+<div class="field wide">
+<div class="check-group">
+<label class="check"><input type="checkbox" id="p-capitalize"> Capitalize words</label>
+<label class="check"><input type="checkbox" id="p-number"> Append a digit to a random word</label>
+<label class="check"><input type="checkbox" id="p-symbol"> Append a symbol</label>
+</div>
+</div>
+</div>
+<div class="actions">
+<button class="btn" type="button" id="p-generate">Generate</button>
+</div>
+<div class="error-msg" id="p-error" aria-live="polite"></div>
+<div class="output" id="p-output"><p class="output-empty">Press Generate to create a passphrase.</p></div>
+<div class="meter-wrap">
+<div class="meter" id="p-meter"><div id="p-meter-fill"></div></div>
+<div class="meter-label" id="p-entropy" aria-live="polite"></div>
+</div>
+</div>
+
+<div class="panel" id="panel-pronounceable" role="tabpanel" aria-labelledby="tab-pronounceable" hidden>
+<div class="panel-grid">
+<div class="field wide">
+<label for="q-length">Length (1–256, digit/symbol tails are appended)</label>
+<div class="range-row">
+<input type="number" id="q-length" min="1" max="256" step="1" value="14">
+<input type="range" id="q-length-range" min="1" max="256" step="1" value="14" aria-label="Pronounceable length slider">
+</div>
+</div>
+<div class="field wide">
+<div class="check-group">
+<label class="check"><input type="checkbox" id="q-upper" checked> Capitalize</label>
+<label class="check"><input type="checkbox" id="q-digits" checked> Append a digit</label>
+<label class="check"><input type="checkbox" id="q-symbols" checked> Append a symbol</label>
+</div>
+</div>
+</div>
+<div class="actions">
+<button class="btn" type="button" id="q-generate">Generate</button>
+</div>
+<div class="error-msg" id="q-error" aria-live="polite"></div>
+<div class="output" id="q-output"><p class="output-empty">Press Generate to create a pronounceable password.</p></div>
+<div class="meter-wrap">
+<div class="meter" id="q-meter"><div id="q-meter-fill"></div></div>
+<div class="meter-label" id="q-entropy" aria-live="polite"></div>
+</div>
+</div>
+
+<div class="actions">
+<button class="btn secondary" type="button" id="save-defaults">Save as defaults</button>
+<button class="btn secondary" type="button" id="reset-defaults">Reset to CLI defaults</button>
+<span class="feedback" id="defaults-feedback" aria-live="polite"></span>
+<span class="feedback" id="copy-feedback" aria-live="polite"></span>
+</div>
+</section>
+
 <hr>
 
+<section aria-label="Documentation">
 <h2>Quick start</h2>
 <pre>python3 -m passagen</pre>
 
+<h2>Options reference</h2>
+<p>The in-browser generator mirrors the CLI options one-to-one; the CLI below is the
+reference for every flag (also see the <a href="https://github.com/Mark44928/Passagen">README</a>).</p>
+<ul>
+<li><strong>Character mode</strong> — <code>--length N</code> (1–256, default 16),
+<code>--no-upper</code>/<code>--no-lower</code>/<code>--no-digits</code>/<code>--no-symbols</code>,
+<code>--min-digits N</code>/<code>--min-symbols N</code>,
+<code>--exclude-ambiguous</code> (default)/<code>--include-ambiguous</code>,
+<code>--exclude-similar</code>, <code>--custom "chars"</code>/<code>--forbid "chars"</code>,
+<code>--max-consecutive N</code> (2 forbids adjacent repeats; 1 is rejected as unsatisfiable),
+<code>--separator X --group N</code> (grouping requires a separator), <code>--count N</code> (1–100).</li>
+<li><strong>Passphrase mode</strong> — <code>--passphrase --words N</code> (1–20, default 4),
+<code>--capitalize</code>/<code>--append-number</code>/<code>--append-symbol</code>, <code>--separator X</code>.</li>
+<li><strong>Pronounceable mode</strong> — <code>--pronounceable</code> (syllable portion is
+<code>--length</code>; the digit/symbol tails are appended on top).</li>
+<li><strong>Entropy</strong> — <code>--entropy</code> prints bits and a strength label:
+<code>entropy: 105.7 bits (strong)</code>. Labels: very weak &lt; 45, weak &lt; 60,
+fair &lt; 80, strong &lt; 128, very strong ≥ 128 bits.</li>
+<li><strong>Validation</strong> — out-of-range values fail fast with a clear message, e.g.
+<code>passagen: error: --length must be between 1 and 256</code>.</li>
+</ul>
+</section>
+
 <footer>MIT · Termux + Linux</footer>
 
+<script src="js/passagen.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

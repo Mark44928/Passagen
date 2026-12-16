@@ -10,6 +10,30 @@ Works on Termux + Linux.
 
 **→ Live page:** https://mark44928.github.io/Passagen/
 
+## HTML edition
+
+The live page is also a fully working in-browser generator — the same three
+modes (strong / passphrase / pronounceable), the same options, the same
+entropy labels, with a theme picker (the default paper look plus the six
+TUI themes) and saved defaults. It is a faithful port:
+
+- `index.html` — app-first page (working generator on top, docs below)
+- `js/passagen.js` — pure port of `passagen/generator.py` (zero DOM)
+- `js/app.js` — UI wiring (tabs, clipboard, saved defaults, themes)
+- `css/styles.css` — landing + app styles, theme custom properties
+
+Zero dependencies, no network at runtime: classic scripts (no ES modules),
+no CDN, no web fonts — the page works fully offline, even opened directly
+from `file://`. Passwords are generated locally with the Web Crypto CSPRNG;
+nothing is sent anywhere, nothing is stored. Saved defaults live in
+`localStorage` and hold generator options only — never passwords (same
+rule as `--save-defaults`).
+
+Parity with the Python edition is enforced by tests: `tests/test_html.py`
+(static parity gate, part of `make check`) and `tests/test_html_js.mjs`
+(node runtime parity: entropy tables computed from Python, pool parity,
+exact error messages, RNG uniformity). See `AGENTS.md` for the invariants.
+
 <img src="docs/screenshot.png" width="760" alt="Passagen screenshot">
 
 <!-- screenshots -->
@@ -107,6 +131,10 @@ stays stdlib-only): `pip install 'passagen[tui]'`.
 ```bash
 make check
 ```
+
+Runs unittest discovery (including the HTML parity gate `tests/test_html.py`),
+`py_compile`, the screenshot assert, the TUI smoke test, `--version`, and the
+HTML edition node parity suite (`node tests/test_html_js.mjs`).
 
 ## License
 
