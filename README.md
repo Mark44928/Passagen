@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Dependency-free password generator — strong passwords, xkcd-style passphrases, and pronounceable passwords. Extremely customizable. Python stdlib only.**
+**Password generator — strong passwords, xkcd-style passphrases, and pronounceable passwords. Extremely customizable. Python stdlib core plus a JavaScript web port.**
 
 Works on Termux + Linux.
 

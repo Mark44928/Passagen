@@ -1,4 +1,4 @@
-"""CLI entry point for Passagen — a dependency-free password generator."""
+"""CLI entry point for Passagen — a stdlib password generator."""
 
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="passagen",
         description=(
-            "A dependency-free password generator: strong passwords, "
+            "A stdlib password generator: strong passwords, "
             "passphrases and pronounceable passwords."
         ),
         epilog=(

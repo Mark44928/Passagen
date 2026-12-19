@@ -1,7 +1,8 @@
 # AGENTS / CRUSH — working agreement for this repo
 
-Passagen is a dependency-free password generator: a Python stdlib CLI/TUI
-plus an HTML edition (this page's `index.html`) that is a faithful port of
+Passagen is a password generator: a Python stdlib CLI, an optional Textual
+TUI extra (`pip install passagen[tui]`), plus an HTML edition (this page's
+`index.html`) that is a faithful port of
 the same algorithms. These rules keep the two editions in parity. This file
 is mirrored byte-for-byte as `CRUSH.md`; change both together or the test
 suite (`tests/test_html.py`) fails.
