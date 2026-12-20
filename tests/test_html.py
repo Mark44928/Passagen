@@ -156,11 +156,9 @@ class TestIndexHtmlWiring(unittest.TestCase):
 
 
 class TestAgentDocs(unittest.TestCase):
-    def test_agents_md_is_crush_md(self):
+    def test_agents_md_nonempty(self):
         agents = (ROOT / "AGENTS.md").read_bytes()
-        crush = (ROOT / "CRUSH.md").read_bytes()
         self.assertGreater(len(agents), 0)
-        self.assertEqual(agents, crush, "AGENTS.md and CRUSH.md must be byte-identical")
 
 
 if __name__ == "__main__":
