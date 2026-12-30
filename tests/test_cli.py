@@ -175,9 +175,10 @@ class TestCli(unittest.TestCase):
             lines = out.strip().splitlines()
             self.assertEqual(len(lines), 2)
             for line in lines:
-                body = line.replace("-", "")
-                self.assertEqual(len(body), 12)
-                self.assertGreaterEqual(sum(c.isdigit() for c in body), 2)
+                # "-" is in the password alphabet too, so check the full line
+                # length: 12 chars in groups of 4 => two group separators.
+                self.assertEqual(len(line), 12 + 2)
+                self.assertGreaterEqual(sum(c.isdigit() for c in line), 2)
             self.assertIn("entropy:", err)
 
     def test_pronounceable_entropy_flag(self):
