@@ -6,7 +6,7 @@ Password generator for strong passwords, xkcd-style passphrases, and pronounceab
 
 Works on Termux + Linux.
 
-[![Release](https://img.shields.io/badge/Release-v1.1.0-63C9A8.svg)](https://github.com/Mark44928/Passagen/releases)
+[![Release](https://img.shields.io/badge/Release-v1.2.0-63C9A8.svg)](https://github.com/Mark44928/Passagen/releases)
 
 **→ Live page:** https://mark44928.github.io/Passagen/
 
@@ -111,12 +111,27 @@ Out-of-range values fail fast with a clear message, e.g.
 
 ```bash
 python3 -m passagen tui
+python3 -m passagen --theme dracula tui
 ```
 
-Interactive Textual generator with live entropy and copy-to-clipboard.
+The Textual **secret forge** is a full dashboard rather than a form:
+
+- Gradient `PASSAGEN` hero with live theme, active mode and session counter
+- Color-coded secret card (digits, symbols, uppercase highlighted), reveal/hide,
+  one-click copy, strength bar on a 0–128 bit scale with strength label, live
+  entropy preview, and a session entropy sparkline that tracks **only bit counts**
+  (never passwords)
+- Three generator modes: strong password, passphrase and pronounceable
+- Full character options (length, upper/lower/digits/symbols, exclude ambiguous
+  and similar, extra/forbidden chars, minimum digits/symbols) and passphrase
+  options (word count, separator, capitalize, append number/symbol)
+- Presets for PIN, Wi-Fi, Vault and XKCD passphrases
+- Keyboard-first: `G` generate · `C` copy · `R` reveal/hide · `T` cycle theme · `?` help · `Q` quit
+
 Themes: `greenit`, `bluney`, `yellen`, `dracula`, `nord`, `mono`.
 The TUI is the only part that needs a third-party package (the CLI itself
-stays stdlib-only): `pip install 'passagen[tui]'`.
+stays stdlib-only): `pip install 'passagen[tui]'`. Secrets are never logged,
+stored or persisted; the entropy trace keeps numbers only.
 
 ## Related Mark44928 projects
 

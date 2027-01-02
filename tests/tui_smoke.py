@@ -61,6 +61,65 @@ async def main() -> None:
         assert app._value == "", "error path must clear the stored value"
         assert "character" in str(app.query_one("#result").renderable)
 
+    # vivid dashboard: live meter, reveal/mask, presets, options, help, trace
+    async with PassagenApp("dracula").run_test(size=(100, 70)) as pilot:
+        await pilot.pause()
+        app = pilot.app
+        hero = str(app.query_one("#hero").renderable)
+        assert "P A S S A G E N" in hero and "dracula" in hero
+        stats = str(app.query_one("#stats").renderable)
+        assert "PREVIEW" in stats and "bits" in stats
+        await pilot.click("#gen")
+        await pilot.pause()
+        assert app._value and app._generated_count == 1
+        assert list(app.query_one("#spark").data) == [round(app._last_bits, 2)]
+        shown = str(app.query_one("#result").renderable)
+        assert app._value in shown and " bits)" in shown
+        assert "█" in str(app.query_one("#meter").renderable)
+        await pilot.click("#reveal")
+        await pilot.pause()
+        masked = str(app.query_one("#result").renderable)
+        assert "•" in masked and app._value not in masked and " bits)" in masked
+        assert str(app.query_one("#reveal").label) == "Show"
+        await pilot.click("#reveal")
+        await pilot.pause()
+        assert app._value in str(app.query_one("#result").renderable)
+        assert str(app.query_one("#reveal").label) == "Hide"
+        app.query_one("#preset-pin").press()
+        await pilot.pause()
+        assert app._value.isdigit() and len(app._value) == 8
+        assert app.query_one("#length").value == "8"
+        app.query_one("#preset-xkcd").press()
+        await pilot.pause()
+        parts = app._value.split("-")
+        assert len(parts) == 5 and all(p[:1].isupper() for p in parts)
+        app.query_one("#words").value = "6"
+        app.query_one("#sep").value = ":"
+        app.query_one("#cap").value = True
+        await pilot.click("#phrase")
+        await pilot.pause()
+        parts = app._value.split(":")
+        assert len(parts) == 6 and all(p[:1].isupper() for p in parts)
+        assert app._mode == "passphrase"
+        await pilot.click("#pron")
+        await pilot.pause()
+        assert app._mode == "pronounceable" and len(app._value) >= 8
+        before = str(app.query_one("#stats").renderable)
+        app.query_one("#length").value = "64"
+        await pilot.pause()
+        after = str(app.query_one("#stats").renderable)
+        assert after != before and "bits" in after
+        await pilot.click("#help-btn")
+        await pilot.pause()
+        assert app.query_one("#help").display
+        assert "G generate" in str(app.query_one("#help").renderable)
+        await pilot.click("#help-btn")
+        await pilot.pause()
+        assert not app.query_one("#help").display
+        await pilot.press("t")
+        await pilot.pause()
+        assert app._theme in str(app.query_one("#hero").renderable)
+
 
 if __name__ == "__main__":
     asyncio.run(main())

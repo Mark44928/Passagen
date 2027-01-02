@@ -4,4 +4,4 @@ Strong passwords, xkcd-style passphrases and pronounceable passwords.
 Python stdlib core; secrets come from the ``secrets`` module.
 """
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
