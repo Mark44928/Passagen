@@ -7,7 +7,18 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from passagen.tui import PassagenApp
 
 
+def check_checkbox_css() -> None:
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "passagen", "tui.py")
+    src = open(path, encoding="utf-8").read()
+    # Textual 1.x ToggleButton defaults to a 3-row `tall` border; keeping
+    # height:1 without removing that border clips the toggle into bars and
+    # hides the labels. The compact one-line style must explicitly kill it.
+    assert "Checkbox { height: 1; width: auto; border: none;" in src, "compact Checkbox CSS lost border:none / width:auto"
+    assert "Checkbox > .toggle--button" in src and "Checkbox.-on > .toggle--button" in src, "checkbox toggle colours missing"
+
+
 async def main() -> None:
+    check_checkbox_css()
     for theme in ("greenit", "dracula", "nord", "mono"):
         async with PassagenApp(theme).run_test() as pilot:
             await pilot.pause()

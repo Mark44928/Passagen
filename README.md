@@ -6,7 +6,7 @@ Password generator for strong passwords, xkcd-style passphrases, and pronounceab
 
 Works on Termux + Linux.
 
-[![Release](https://img.shields.io/badge/Release-v1.2.0-63C9A8.svg)](https://github.com/Mark44928/Passagen/releases)
+[![Release](https://img.shields.io/badge/Release-v1.2.1-63C9A8.svg)](https://github.com/Mark44928/Passagen/releases)
 
 **→ Live page:** https://mark44928.github.io/Passagen/
 

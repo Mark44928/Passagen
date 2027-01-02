@@ -77,7 +77,7 @@ Button { height: 3; content-align: center middle; }
 Input { height: 3; margin: 0 0 1 0; }
 .input-row { height: 3; }
 .input-row Input { width: 1fr; margin: 0 1 0 0; }
-Checkbox { height: 1; margin: 0 0 0 1; }
+Checkbox { height: 1; width: auto; border: none; padding: 0 1 0 0; margin: 0 0 0 1; background: transparent; }
 #spark { height: 3; margin: 0 1; width: 100%; }
 #session { height: 1; text-align: center; margin: 0 0 1 0; }
 .preset-row { height: 3; }
@@ -107,8 +107,10 @@ Button:focus {{ background: {p['accent']}; color: {p['bg']}; border: round {p['a
 #options-card, #phrase-card {{ background: {p['panel']}; border: round {p['muted']}; }}
 Input {{ background: {p['bg']}; color: {p['fg']}; border: round {p['muted']}; }}
 Input:focus {{ border: round {p['accent2']}; }}
-Checkbox {{ color: {p['fg']}; background: transparent; }}
-Checkbox:focus {{ color: {p['accent2']}; }}
+Checkbox {{ color: {p['fg']}; background: transparent; border: none; }}
+Checkbox:focus {{ color: {p['accent2']}; background: transparent; border: none; }}
+Checkbox > .toggle--button {{ color: {p['muted']}; background: transparent; }}
+Checkbox.-on > .toggle--button {{ color: {p['accent']}; background: transparent; }}
 #spark > .sparkline--max-color {{ color: {p['accent2']}; }}
 #spark > .sparkline--min-color {{ color: {p['accent']}; }}
 #session {{ color: {p['muted']}; }}
